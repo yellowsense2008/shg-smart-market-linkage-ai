@@ -8,6 +8,16 @@ import shap
 # Initialize FastAPI app
 app = FastAPI(title="SHG Smart Market Linkage API")
 
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # For demo purposes
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 # Load saved model and preprocessing objects
 xgb_model = joblib.load("xgb_buyer_model.pkl")
 le_district = joblib.load("le_district.pkl")
